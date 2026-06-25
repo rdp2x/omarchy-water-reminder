@@ -1,0 +1,16 @@
+[Unit]
+Description=Omarchy Water Reminder
+# Needs a running Hyprland/Wayland session
+After=graphical-session.target
+Requires=graphical-session.target
+
+[Service]
+Type=oneshot
+# Pass the Wayland/Hyprland socket env vars so the script can talk to Hyprland
+Environment="XDG_RUNTIME_DIR=/run/user/%U"
+EnvironmentFile=-%h/.config/omarchy/water-reminder/env
+ExecStart=%h/.local/bin/omarchy-water-reminder
+
+# Do NOT allow the user to kill this via normal means
+# (the window itself ignores signals for 3s, then exits cleanly)
+KillMode=none

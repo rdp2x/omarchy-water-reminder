@@ -1,0 +1,18 @@
+# Alacritty config for water reminder
+# Fullscreen, no decorations, dark background
+
+[window]
+decorations = "None"
+startup_mode = "Fullscreen"
+opacity = 0.97
+padding = { x = 0, y = 0 }
+
+[colors.primary]
+background = "#020d18"
+foreground = "#cdd6f4"
+
+[font]
+size = 24.0
+
+[cursor]
+style = { shape = "Hidden" }

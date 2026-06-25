@@ -1,0 +1,9 @@
+# Ghostty config for water reminder
+fullscreen = true
+window-decoration = false
+background-opacity = 0.97
+font-size = 24
+cursor-style = block
+cursor-style-blink = false
+background = #020d18
+foreground = #cdd6f4

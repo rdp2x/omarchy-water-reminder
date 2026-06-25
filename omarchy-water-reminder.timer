@@ -1,0 +1,15 @@
+[Unit]
+Description=Omarchy Water Reminder Timer
+
+[Timer]
+# First reminder 45 minutes after the timer is started
+OnActiveSec=45min
+# Then every 45 minutes after that
+OnUnitActiveSec=45min
+
+# If the laptop was asleep and missed a trigger, fire it as soon as it wakes
+WakeSystem=false
+Persistent=false
+
+[Install]
+WantedBy=timers.target

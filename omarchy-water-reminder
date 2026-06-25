@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# omarchy-water-reminder
+# Launches a fullscreen water reminder on every connected monitor.
+# Called by the systemd timer every 45 minutes.
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+# Get list of monitors from Hyprland
+monitors=$(hyprctl monitors -j | jq -r '.[].name')
+
+for monitor in $monitors; do
+  # Launch one fullscreen terminal per monitor, just like Omarchy's screensaver
+  if command -v ghostty &>/dev/null; then
+    ghostty \
+      --config-file="$HOME/.config/omarchy/water-reminder/ghostty" \
+      --class="org.omarchy.waterreminder" \
+      -e bash -c "$SCRIPT_DIR/omarchy-water-reminder-cmd" &
+  else
+    alacritty \
+      --config-file="$HOME/.config/omarchy/water-reminder/alacritty.toml" \
+      --class "org.omarchy.waterreminder" \
+      -e bash -c "$SCRIPT_DIR/omarchy-water-reminder-cmd" &
+  fi
+done

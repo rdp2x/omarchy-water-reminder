@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+
+# Hide cursor
+tput civis
+clear
+
+COLS=$(tput cols)
+ROWS=$(tput lines)
+
+# ─────────────────────────────────────────
+# Pick a random .txt file from the folder
+# ─────────────────────────────────────────
+
+REMINDER_DIR="$HOME/.config/omarchy/water-reminder/messages"
+files=("$REMINDER_DIR"/*.txt)
+
+if [ ${#files[@]} -eq 0 ] || [ ! -f "${files[0]}" ]; then
+  echo "No message files found in $REMINDER_DIR"
+  sleep 3
+  exit 1
+fi
+
+CHOSEN="${files[$RANDOM % ${#files[@]}]}"
+MSG=$(cat "$CHOSEN")
+
+# ─────────────────────────────────────────
+# Display centered on screen
+# ─────────────────────────────────────────
+
+MSG_LINES=$(echo "$MSG" | wc -l)
+MSG_ROW=$(( (ROWS - MSG_LINES) / 2 ))
+
+tput cup $MSG_ROW 0
+while IFS= read -r line; do
+  line_len=${#line}
+  col=$(( (COLS - line_len) / 2 ))
+  printf "%${col}s%s\n" "" "$line"
+done <<< "$MSG"
+
+sleep infinity
